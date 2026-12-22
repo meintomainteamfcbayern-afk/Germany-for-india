@@ -23,11 +23,8 @@ function sheet(t,h){$('#st').textContent=t;$('#sb').innerHTML=h;$('#sh').classLi
 function say(m,c){var f=$('#fb');f.className=m?'on fb-'+(c||'i'):'';f.innerHTML=m||''}
 function tgt(t){return t.split('– ').pop()}
 /* ---------- audio (speechSynthesis) ---------- */
-function speak(t,slow){try{var s=window.speechSynthesis;if(!s||!window.SpeechSynthesisUtterance){say('🔇 Audio is not supported in this browser or webview. Open the app in Chrome (for example from your GitHub Pages link) to hear German.','b');return}
-s.cancel();var u=new SpeechSynthesisUtterance(tgt(t));u.lang='de-DE';u.rate=slow?.5:.85;
-var v=(s.getVoices()||[]).filter(function(x){return/^de/i.test(x.lang)})[0];if(v)u.voice=v;
-u.onstart=function(){say('🔊 Playing…','i')};u.onend=function(){say('')};
-u.onerror=function(){say('Could not play audio. Install a German voice in Android Settings → Text-to-speech.','b')};s.speak(u)}catch(e){say('Audio is unavailable on this device.','b')}}
+function speak(t,slow){try{var s=window.speechSynthesis;if(!s||!window.SpeechSynthesisUtterance)return;s.cancel();setTimeout(function(){var u=new SpeechSynthesisUtterance(tgt(t));u.lang='de-DE';u.rate=slow?.5:.85;var v=(s.getVoices()||[]).filter(function(x){return/^de/i.test(x.lang)})[0];if(v)u.voice=v;u.onstart=function(){say('Playing...','i')};u.onend=function(){say('')};u.onerror=function(){say('Could not play audio. Install a German voice in Android Settings')};s.speak(u)},80)}catch(e){}}
+
 /* ---------- flashcard player ---------- */
 function play(title,cards,kind,id,ear){if(!cards.length){toast('Nothing to practise yet');return}roll();Q={t:title,c:cards,i:0,k:kind,id:id,ear:!!ear,ok:1};$('#pl').classList.add('on');clearInterval(tm);tm=setInterval(function(){S.ts++;S.td.s++},1000);draw()}
 function opts(c){return shuf([c[0]].concat(shuf(vis().filter(function(e){return e.c[0]!==c[0]})).slice(0,2).map(function(e){return e.c[0]})))}
